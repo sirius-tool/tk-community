@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>たちこくコミュニティ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f1630;--bg:#f3f5f8;--line:#d9dee8;--mu:#6b7490;--gold:#d99a00}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{font:400 15px/1.85 'Zen Kaku Gothic New',sans-serif;color:var(--ink);background:var(--bg);min-height:100vh}
+.disp{font-family:'Shippori Mincho B1',serif;font-weight:800}
+.shell{max-width:1040px;margin:auto;display:grid;grid-template-columns:190px 1fr;gap:0 56px;padding:0 28px}
+aside{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:48px 28px 36px 0;border-right:1px solid var(--line)}
+.brand{display:flex;gap:10px;align-items:flex-start}
+.logo{writing-mode:vertical-rl;font:800 68px/1 'Shippori Mincho B1',serif;letter-spacing:.1em}
+.sub{writing-mode:vertical-rl;font-size:12px;letter-spacing:.5em;color:var(--mu);padding-top:6px}
+nav{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+nav button{background:0;border:0;font:700 15px 'Zen Kaku Gothic New';color:var(--mu);cursor:pointer;padding:4px 0 4px 18px;position:relative;transition:color .2s}
+nav button:hover,nav .on{color:var(--ink)}
+nav .on::before{content:"";position:absolute;left:0;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--gold)}
+#dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-left:6px;vertical-align:middle}
+.side-foot{display:flex;flex-direction:column;gap:10px;align-items:flex-start;font-size:12px;color:var(--mu)}
+.live{display:inline-block;width:7px;height:7px;border-radius:50%;background:#2fae7d;margin-right:8px;animation:pl 2s infinite}
+@keyframes pl{50%{opacity:.25}}
+#open{background:0;border:0;font:inherit;color:var(--mu);cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:0}
+#open:hover{color:var(--ink)}
+main{padding:56px 0 120px;min-width:0}
+.hero h1{font-size:clamp(30px,5vw,44px);line-height:1.4;letter-spacing:.03em}
+.hero p{margin-top:12px;color:var(--mu)}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 24px 44px -30px rgba(15,22,48,.35);padding:22px 26px}
+#compose{margin-top:34px}
+.in{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);color:inherit;font:inherit;padding:8px 2px;outline:0;resize:vertical;transition:border-color .2s}
+.in:focus{border-color:var(--ink)}
+textarea.in{font-size:16px;min-height:84px}
+.nm{max-width:240px;font-weight:700;margin-bottom:6px}
+.row{display:flex;gap:12px;align-items:center;margin-top:14px}
+.cnt{margin-left:auto;color:var(--mu);font-size:12px}
+.btn{font:700 14px 'Zen Kaku Gothic New';background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:99px;padding:8px 26px;cursor:pointer;letter-spacing:.06em;transition:background .2s,transform .1s}
+.btn:hover{background:#2a3566}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.45}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.sec{margin:54px 0 0;font-size:15px;color:var(--mu);letter-spacing:.2em}
+#list{padding:12px 0 40px}
+.cm{display:flex;gap:14px}
+.cm.top{padding:26px 0;border-top:1px solid var(--line)}
+.cm.pin{background:linear-gradient(90deg,rgba(217,154,0,.11),transparent 70%);border-top-color:var(--gold);box-shadow:inset 3px 0 0 var(--gold);padding-left:22px}
+.cm.new{animation:fresh .9s ease-out}
+@keyframes fresh{from{opacity:0;transform:translateY(-10px);background:rgba(217,154,0,.22)}}
+.av{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:800 16px 'Shippori Mincho B1',serif}
+.rp .av{width:28px;height:28px;font-size:12px}
+.bd{flex:1;min-width:0}
+.meta{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
+.meta b{font-weight:700}
+.meta time{font-size:12px;color:var(--mu)}
+.bd p{white-space:pre-wrap;overflow-wrap:anywhere}
+.badge{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.16em}
+.act{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:6px}
+.act button{background:0;border:0;font:500 13px 'Zen Kaku Gothic New';color:var(--mu);cursor:pointer;padding:0;transition:color .2s}
+.act button:hover{color:var(--ink)}
+.act .adm{color:#a87400}
+.act .danger{color:#c4243c}
+.adm{display:none}.isadmin .adm{display:revert}
+.thread{margin-top:14px;padding-left:18px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:16px}
+.rform{margin-top:14px}
+.nw{display:grid;grid-template-columns:92px 1fr;gap:0 18px;padding:28px 0;border-top:1px solid var(--line)}
+.nw.first{box-shadow:inset 3px 0 0 var(--gold);padding-left:22px;grid-template-columns:114px 1fr}
+.dt b{display:block;font:800 30px/1.1 'Shippori Mincho B1',serif}
+.dt span{font-size:12px;color:var(--mu)}
+.nw h3{font:800 21px/1.5 'Shippori Mincho B1',serif}
+.nw p{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:6px}
+.chip{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.16em}
+.empty{color:var(--mu);padding:30px 0}
+.warn{border-left:3px solid var(--gold);margin-top:22px}
+#abar{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:30;background:var(--ink);color:#fff;border-radius:99px;padding:7px 8px 7px 20px;font-size:13px;font-weight:700;display:flex;gap:14px;align-items:center;box-shadow:0 18px 30px -12px rgba(15,22,48,.5)}
+#abar::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);margin-right:-6px}
+#abar button{font:700 12px 'Zen Kaku Gothic New';background:#ffffff1f;color:#fff;border:0;border-radius:99px;padding:4px 14px;cursor:pointer}
+dialog{margin:auto;border:1px solid var(--line);border-radius:12px;box-shadow:0 30px 60px -20px rgba(15,22,48,.45);padding:28px;width:min(360px,90vw);background:#fff;color:var(--ink)}
+dialog::backdrop{background:#0f1630a6;backdrop-filter:blur(4px)}
+dialog h3{font:800 21px 'Shippori Mincho B1',serif;margin-bottom:10px}
+#toast{position:fixed;top:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:13px;font-weight:700;padding:9px 22px;border-radius:99px;z-index:50}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:780px){
+ .shell{grid-template-columns:1fr;padding:0 20px}
+ aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:20px 0 14px;border-right:0;border-bottom:1px solid var(--line)}
+ .brand{align-items:baseline}.logo,.sub{writing-mode:horizontal-tb}.logo{font-size:30px}.sub{padding:0;letter-spacing:.2em}
+ nav{flex-direction:row;gap:14px;margin-left:auto}
+ .side-foot{flex-basis:100%;flex-direction:row;justify-content:space-between}
+ main{padding-top:30px}
+ .nw,.nw.first{grid-template-columns:1fr}.dt{margin-bottom:6px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside>
+  <div class="brand"><div class="logo">たちこく</div><div class="sub">コミュニティ</div></div>
+  <nav>
+    <button data-t="feed" class="on">ひろば</button>
+    <button data-t="news">お知らせ<i id="dot" hidden></i></button>
+  </nav>
+  <div class="side-foot"><span><i class="live"></i>リアルタイム接続</span><button id="open">運営ログイン</button></div>
+</aside>
+
+<main>
+  <section id="feed">
+    <div class="hero">
+      <h1 class="disp">思ったことを、<br>そのまま置いていく場所。</h1>
+      <p>だれでも、なんでも書き込めます。投稿はすぐ全員の画面に届きます。</p>
+    </div>
+    <div id="setup" class="card warn" hidden>Supabaseの設定が未入力です。<b>index.html</b> 冒頭の <b>CFG</b> に URL と KEY を入力してください。</div>
+    <div id="compose" class="card"></div>
+    <div class="sec disp">みんなの声</div>
+    <div id="list"></div>
+  </section>
+
+  <section id="news" hidden>
+    <div class="hero"><h1 class="disp">運営からのお知らせ</h1></div>
+    <div class="card adm" id="nform" style="margin:30px 0 40px">
+      <input class="in nm" id="nt" maxlength="100" placeholder="タイトル" style="max-width:100%">
+      <textarea class="in" id="nb" rows="3" maxlength="2000" placeholder="お知らせの内容"></textarea>
+      <div class="row"><button class="btn" id="nsend">配信する</button></div>
+    </div>
+    <div id="nlist" style="margin-top:34px"></div>
+  </section>
+</main>
+</div>
+
+<div id="abar" hidden>管理モード<button id="out">ログアウト</button></div>
+
+<dialog id="dlg">
+  <form id="login" method="dialog">
+    <h3>運営ログイン</h3>
+    <input class="in" id="pw" type="password" placeholder="管理パスワード" autocomplete="off" required>
+    <div class="row"><button class="btn" type="submit">入る</button><button class="btn ghost" type="button" onclick="dlg.close()">やめる</button></div>
+  </form>
+</dialog>
+<div id="toast" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
+<script>
+// ▼ Supabaseの設定（Project Settings > API の値を貼る）
+const CFG = {
+  SUPABASE_URL: 'https://lmsltsroicnapujzesio.supabase.co',   // 例: https://xxxxxxxx.supabase.co
+  SUPABASE_KEY: 'sb_publishable_FZ6dmJtR4Ulc7Ozk4qz-_w_ZpSp_b6N'    // anon public キー（公開されても問題ないキー）
+};
+
+const $ = s => document.querySelector(s);
+const h = (t, a = {}, ...c) => {
+  const e = document.createElement(t);
+  for (const k in a) {
+    if (k === 'class') e.className = a[k];
+    else if (k.startsWith('on')) e[k] = a[k];
+    else e.setAttribute(k, a[k]);
+  }
+  e.append(...c.flat().filter(x => x != null && x !== false));
+  return e;
+};
+const sb = CFG.SUPABASE_URL ? supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_KEY) : null;
+
+let comments = [], news = [], admin = false, pw = '', drafts = {}, openR = null, tabNow = 'feed';
+const seenIds = new Set();
+const COLORS = ['#dfe4f5', '#ebe3cc', '#d6ebe3', '#f0dcdc', '#e2dcf0'];
+const avColor = n => COLORS[[...n].reduce((a, c) => a + c.charCodeAt(0), 0) % COLORS.length];
+const ago = d => {
+  const s = (Date.now() - new Date(d)) / 1e3;
+  if (s < 45) return 'たった今';
+  if (s < 3600) return Math.max(1, Math.round(s / 60)) + '分前';
+  if (s < 86400) return Math.floor(s / 3600) + '時間前';
+  if (s < 604800) return Math.floor(s / 86400) + '日前';
+  return new Date(d).toLocaleDateString('ja-JP');
+};
+const fmt = d => new Date(d).toLocaleDateString('ja-JP', { year: 'numeric', month: 'long', day: 'numeric' });
+const toast = m => {
+  const t = $('#toast'); t.textContent = m; t.hidden = false;
+  clearTimeout(toast.id); toast.id = setTimeout(() => t.hidden = true, 2400);
+};
+const store = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+const load_ = k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } };
+
+// ---- 管理操作（パスワード照合はDB内の関数が実施。パスワード自体はブラウザに届かない）----
+async function adm(action, x = {}) {
+  const [fn, args] = {
+    verify: ['admin_check', { pw }],
+    pin: ['admin_pin', { pw, cid: x.id, v: x.value }],
+    delete: ['admin_delete', { pw, cid: x.id }],
+    announce: ['admin_announce', { pw, t: x.title, b: x.body }],
+    delAnnounce: ['admin_del_announce', { pw, aid: x.id }]
+  }[action];
+  const { data, error } = await sb.rpc(fn, args);
+  if (error || data === false) throw new Error('denied');
+}
+async function run(action, extra) {
+  try { await adm(action, extra); await load(); }
+  catch { toast('操作に失敗しました。ログインし直してください'); }
+}
+function setAdmin(v) {
+  admin = v;
+  document.body.classList.toggle('isadmin', v);
+  $('#abar').hidden = !v;
+  renderFeed(); renderNews();
+}
+
+// ---- 投稿フォーム ----
+function composer(pid) {
+  const key = pid || 'main';
+  const n = h('input', { class: 'in nm', placeholder: 'お名前（空欄は名無しさん）', maxlength: 20, value: load_('nm') });
+  n.oninput = () => store('nm', n.value);
+  const t = h('textarea', { class: 'in', id: 't' + key, rows: pid ? 2 : 3, maxlength: 500, placeholder: pid ? '返信を書く…' : 'いま、なに考えてる？' });
+  t.value = drafts[key] || '';
+  const cnt = h('span', { class: 'cnt' }, t.value.length + '/500');
+  t.oninput = () => { drafts[key] = t.value; cnt.textContent = t.value.length + '/500'; };
+  const b = h('button', { class: 'btn' }, pid ? '返信する' : '投稿する');
+  b.onclick = async () => {
+    const body = t.value.trim(); if (!body) return;
+    b.disabled = true;
+    try {
+      const { data, error } = await sb.from('comments').insert({ name: n.value.trim() || '名無しさん', body, parent_id: pid || null }).select().single();
+      if (error) throw error;
+      const doc = mC(data);
+      drafts[key] = ''; t.value = ''; cnt.textContent = '0/500';
+      upsert(comments, doc);
+      if (pid) openR = null;
+      renderFeed();
+    } catch { toast('投稿に失敗しました。もう一度お試しください'); }
+    b.disabled = false;
+  };
+  return h('div', { class: pid ? 'rform' : '' }, n, t, h('div', { class: 'row' }, b, cnt));
+}
+
+// ---- 描画 ----
+const kidsOf = id => comments.filter(k => k.parentId === id).sort((a, b) => new Date(a.$createdAt) - new Date(b.$createdAt));
+function card(c, isReply) {
+  const kids = isReply ? [] : kidsOf(c.$id);
+  const el = h('article', { class: 'cm ' + (isReply ? 'rp' : 'top' + (c.pinned ? ' pin' : '')) + (seenIds.has(c.$id) ? '' : ' new') },
+    h('div', { class: 'av', style: 'background:' + avColor(c.name) }, [...c.name][0] || '?'),
+    h('div', { class: 'bd' },
+      h('div', { class: 'meta' }, h('b', {}, c.name), c.pinned && h('span', { class: 'badge' }, '固定中'), h('time', {}, ago(c.$createdAt))),
+      h('p', {}, c.body),
+      h('div', { class: 'act' },
+        !isReply && h('button', { onclick: () => { openR = openR === c.$id ? null : c.$id; renderFeed(); const x = document.getElementById('t' + c.$id); x && x.focus(); } }, '↩ 返信' + (kids.length ? '（' + kids.length + '）' : '')),
+        !isReply && h('button', { class: 'adm', onclick: () => run('pin', { id: c.$id, value: !c.pinned }) }, c.pinned ? '固定を解除' : '固定する'),
+        h('button', { class: 'adm danger', onclick: () => confirm('このメッセージを削除しますか？' + (isReply ? '' : '\n（返信もすべて消えます）')) && run('delete', { id: c.$id }) }, '削除')),
+      kids.length ? h('div', { class: 'thread' }, kids.map(k => card(k, true))) : null,
+      openR === c.$id ? composer(c.$id) : null));
+  return el;
+}
+function renderFeed() {
+  const id = document.activeElement && document.activeElement.id;
+  const tops = comments.filter(c => !c.parentId).sort((x, y) => (y.pinned - x.pinned) || new Date(y.$createdAt) - new Date(x.$createdAt));
+  $('#list').replaceChildren(...(tops.length ? tops.map(c => card(c)) : [h('p', { class: 'empty' }, 'まだ投稿がありません。最初のひとことをどうぞ！')]));
+  comments.forEach(c => seenIds.add(c.$id));
+  if (id && id[0] === 't') { const e = document.getElementById(id); e && e.focus(); }
+}
+function renderNews() {
+  const mmdd = d => { const x = new Date(d); return (x.getMonth() + 1) + '.' + String(x.getDate()).padStart(2, '0'); };
+  $('#nlist').replaceChildren(...(news.length ? news.map((n, i) =>
+    h('article', { class: 'nw' + (i ? '' : ' first') },
+      h('div', { class: 'dt' }, h('b', {}, mmdd(n.$createdAt)), h('span', {}, new Date(n.$createdAt).getFullYear())),
+      h('div', {},
+        i ? null : h('span', { class: 'chip' }, '最新'),
+        h('h3', {}, n.title), h('p', {}, n.body),
+        h('div', { class: 'act adm' }, h('button', { class: 'danger', onclick: () => confirm('このお知らせを削除しますか？') && run('delAnnounce', { id: n.$id }) }, '削除'))))
+  ) : [h('p', { class: 'empty' }, '今のところお知らせはありません')]));
+  updDot();
+}
+function updDot() {
+  const last = news[0] && news[0].$createdAt;
+  if (tabNow === 'news' && last) store('seen', last);
+  $('#dot').hidden = !last || load_('seen') === last;
+}
+function tab(t) {
+  tabNow = t;
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  $('#feed').hidden = t !== 'feed'; $('#news').hidden = t !== 'news';
+  updDot(); scrollTo(0, 0);
+}
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => tab(b.dataset.t));
+
+// ---- データ取得 & リアルタイム ----
+const upsert = (arr, d) => { const i = arr.findIndex(x => x.$id === d.$id); i < 0 ? arr.unshift(d) : (arr[i] = d); };
+const mC = r => ({ $id: r.id, $createdAt: r.created_at, parentId: r.parent_id || '', name: r.name, body: r.body, pinned: r.pinned });
+const mN = r => ({ $id: r.id, $createdAt: r.created_at, title: r.title, body: r.body });
+async function load() {
+  const [c, n] = await Promise.all([
+    sb.from('comments').select('*').order('created_at', { ascending: false }).limit(300),
+    sb.from('announcements').select('*').order('created_at', { ascending: false }).limit(50)
+  ]);
+  if (c.error || n.error) throw (c.error || n.error);
+  comments = c.data.map(mC); news = n.data.map(mN);
+  renderFeed(); renderNews();
+}
+function apply(list, p, map, render) {
+  if (p.eventType === 'DELETE') { const i = list.findIndex(x => x.$id === p.old.id); i >= 0 && list.splice(i, 1); }
+  else { upsert(list, map(p.new)); list.sort((a, b) => new Date(b.$createdAt) - new Date(a.$createdAt)); }
+  render();
+}
+function realtime() {
+  sb.channel('tachikoku')
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'comments' }, p => apply(comments, p, mC, renderFeed))
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'announcements' }, p => apply(news, p, mN, renderNews))
+    .subscribe();
+}
+
+// ---- 運営ログイン ----
+$('#open').onclick = () => { $('#pw').value = ''; $('#dlg').showModal(); };
+$('#login').onsubmit = async e => {
+  e.preventDefault();
+  pw = $('#pw').value;
+  try { await adm('verify'); sessionStorage.setItem('pw', pw); $('#dlg').close(); setAdmin(true); toast('管理モードに入りました'); }
+  catch { pw = ''; toast('パスワードが違います'); }
+};
+$('#out').onclick = () => { pw = ''; sessionStorage.removeItem('pw'); setAdmin(false); toast('ログアウトしました'); };
+$('#nsend').onclick = async () => {
+  const title = $('#nt').value.trim(), body = $('#nb').value.trim();
+  if (!title || !body) return toast('タイトルと内容を入力してください');
+  try { await adm('announce', { title, body }); $('#nt').value = $('#nb').value = ''; toast('お知らせを配信しました'); await load(); }
+  catch { toast('配信に失敗しました'); }
+};
+
+// ---- 起動 ----
+$('#compose').append(composer());
+if (!sb) { $('#setup').hidden = false; renderFeed(); renderNews(); }
+else {
+  load().then(realtime).catch(() => toast('データを読み込めませんでした'));
+  const saved = sessionStorage.getItem('pw');
+  if (saved) { pw = saved; adm('verify').then(() => setAdmin(true)).catch(() => { pw = ''; }); }
+  setInterval(renderFeed, 60000);
+}
+</script>
+</body>
+</html>
