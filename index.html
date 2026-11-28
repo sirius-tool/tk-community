@@ -43,6 +43,10 @@ nav .on{background:var(--ink);color:#fff}
 .s3{right:14px;bottom:40px;width:90px;height:34px;border-radius:99px;background:var(--mint);transform:rotate(-24deg)}
 .s4{right:160px;top:20px;width:46px;height:46px;border-radius:50%;border:9px solid #7d92ff}
 .s5{right:226px;bottom:34px;width:22px;height:22px;border-radius:6px;background:var(--vio);animation:spin 14s linear infinite}
+.navi{position:relative;z-index:1;display:inline-flex;align-items:center;margin-top:18px;background:var(--yel);color:var(--ink);text-decoration:none;font-size:15px;padding:10px 24px;min-height:44px;border-radius:99px;box-shadow:0 10px 22px -10px #ffc22e,0 0 0 3px #ffffff30;transition:.15s}
+.navi:hover{transform:translateY(-2px) rotate(-1deg)}
+.navi:active{transform:scale(.97)}
+.navi:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .card{background:#fff;border-radius:var(--r);box-shadow:0 18px 40px -28px #1b1b3a80;padding:20px}
 #compose{margin-top:16px;position:relative}
@@ -140,6 +144,7 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
       <span class="livechip"><i class="live"></i>リアルタイム接続中</span>
       <h1 class="disp">今日あったこと、<br>なんでも書こう。</h1>
       <p>だれでも自由に書き込めて、返信もすぐ届く広場です。</p>
+      <a class="navi disp" href="https://sirius-tool.github.io/tknavi" target="_blank" rel="noopener">たちこくナビはこちらから！</a>
     </div>
     <div id="setup" class="card warn" hidden>Supabaseの設定が未入力です。<b>index.html</b> 冒頭の <b>CFG</b> に URL と KEY を入力してください。</div>
     <div id="compose" class="card"></div>
@@ -178,8 +183,8 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 <script>
 // ▼ Supabaseの設定（Project Settings > API の値を貼る）
 const CFG = {
-  SUPABASE_URL: '',   // 例: https://xxxxxxxx.supabase.co
-  SUPABASE_KEY: ''    // anon public キー（公開されても問題ないキー）
+  SUPABASE_URL: 'https://soymwrwzckuepwkghnql.supabase.co',   // 例: https://xxxxxxxx.supabase.co
+  SUPABASE_KEY: 'sb_publishable_bYD7XT71vcY1gPrhOTI1KQ_gS1YsTh1'    // anon public キー（公開されても問題ないキー）
 };
 
 const $ = s => document.querySelector(s);
