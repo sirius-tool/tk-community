@@ -146,8 +146,8 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 <script>
 // ▼ Supabaseの設定（Project Settings > API の値を貼る）
 const CFG = {
-  SUPABASE_URL: 'https://lmsltsroicnapujzesio.supabase.co',   // 例: https://xxxxxxxx.supabase.co
-  SUPABASE_KEY: 'sb_publishable_FZ6dmJtR4Ulc7Ozk4qz-_w_ZpSp_b6N'    // anon public キー（公開されても問題ないキー）
+  SUPABASE_URL: '',   // 例: https://xxxxxxxx.supabase.co
+  SUPABASE_KEY: ''    // anon public キー（公開されても問題ないキー）
 };
 
 const $ = s => document.querySelector(s);
@@ -209,7 +209,7 @@ function setAdmin(v) {
 // ---- 投稿フォーム ----
 function composer(pid) {
   const key = pid || 'main';
-  const n = h('input', { class: 'in nm', placeholder: 'お名前（空欄は名無しさん）', maxlength: 20, value: load_('nm') });
+  const n = h('input', { class: 'in nm', name: 'nm', placeholder: 'お名前（空欄は名無しさん）', maxlength: 20, value: load_('nm') });
   n.oninput = () => store('nm', n.value);
   const t = h('textarea', { class: 'in', id: 't' + key, rows: pid ? 2 : 3, maxlength: 500, placeholder: pid ? '返信を書く…' : 'いま、なに考えてる？' });
   t.value = drafts[key] || '';
