@@ -2,116 +2,144 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f6fd">
 <title>たちこくコミュニティ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=RocknRoll+One&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0f1630;--bg:#f3f5f8;--line:#d9dee8;--mu:#6b7490;--gold:#d99a00}
+:root{--ink:#1b1b3a;--bg:#f5f6fd;--mu:#6c6f94;--blue:#3b5bff;--pink:#ff5c8a;--yel:#ffc22e;--mint:#13c59a;--vio:#8b5cf6;--r:22px}
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
-body{font:400 15px/1.85 'Zen Kaku Gothic New',sans-serif;color:var(--ink);background:var(--bg);min-height:100vh}
-.disp{font-family:'Shippori Mincho B1',serif;font-weight:800}
-.shell{max-width:1040px;margin:auto;display:grid;grid-template-columns:190px 1fr;gap:0 56px;padding:0 28px}
-aside{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:48px 28px 36px 0;border-right:1px solid var(--line)}
-.brand{display:flex;gap:10px;align-items:flex-start}
-.logo{writing-mode:vertical-rl;font:800 68px/1 'Shippori Mincho B1',serif;letter-spacing:.1em}
-.sub{writing-mode:vertical-rl;font-size:12px;letter-spacing:.5em;color:var(--mu);padding-top:6px}
-nav{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
-nav button{background:0;border:0;font:700 15px 'Zen Kaku Gothic New';color:var(--mu);cursor:pointer;padding:4px 0 4px 18px;position:relative;transition:color .2s}
-nav button:hover,nav .on{color:var(--ink)}
-nav .on::before{content:"";position:absolute;left:0;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--gold)}
-#dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-left:6px;vertical-align:middle}
-.side-foot{display:flex;flex-direction:column;gap:10px;align-items:flex-start;font-size:12px;color:var(--mu)}
-.live{display:inline-block;width:7px;height:7px;border-radius:50%;background:#2fae7d;margin-right:8px;animation:pl 2s infinite}
+html{-webkit-text-size-adjust:100%}
+body{font:500 15px/1.8 'Zen Maru Gothic',sans-serif;color:var(--ink);background:var(--bg);min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(40vmax 40vmax at 6% 4%,#ffd9e6b0,transparent 70%),radial-gradient(46vmax 46vmax at 98% 14%,#cfd8ffd0,transparent 70%),radial-gradient(42vmax 42vmax at 68% 100%,#c8f5e6b0,transparent 70%)}
+.disp{font-family:'RocknRoll One','Zen Maru Gothic',sans-serif;font-weight:400}
+.wrap{max-width:760px;margin:auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:#f5f6fdd9;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;min-height:64px;padding-top:env(safe-area-inset-top)}
+.logo{display:flex;align-items:center;gap:10px;font-size:16px;line-height:1.2}
+.mark{position:relative;width:34px;height:34px;flex:none}
+.mark i{position:absolute;border-radius:50%}
+.mark i:nth-child(1){inset:0 8px 8px 0;background:var(--blue)}
+.mark i:nth-child(2){inset:8px 0 0 8px;background:var(--pink);mix-blend-mode:multiply}
+.mark i:nth-child(3){width:12px;height:12px;right:0;top:0;background:var(--yel)}
+nav{margin-left:auto;display:flex;background:#fff;border-radius:99px;padding:4px;box-shadow:0 8px 20px -10px #1b1b3a55}
+nav button{border:0;background:0;font:700 14px 'Zen Maru Gothic';color:var(--mu);padding:6px 16px;min-height:36px;border-radius:99px;cursor:pointer;position:relative;transition:.2s}
+nav .on{background:var(--ink);color:#fff}
+#dot{position:absolute;top:2px;right:4px;width:10px;height:10px;border-radius:50%;background:var(--pink);border:2px solid #fff}
+.hero{position:relative;overflow:hidden;margin-top:14px;border-radius:30px;background:var(--ink);color:#fff;padding:38px 34px 42px;min-height:200px}
+.hero.news{background:var(--blue)}
+.hero h1{position:relative;z-index:1;font-size:clamp(25px,6.4vw,38px);line-height:1.4;max-width:13em}
+.hero p{position:relative;z-index:1;margin-top:10px;color:#d4d6f7;max-width:24em;font-size:14px}
+.livechip{position:relative;z-index:1;display:inline-flex;align-items:center;gap:7px;background:#ffffff22;border-radius:99px;padding:1px 13px;font-size:12px;font-weight:700;margin-bottom:12px}
+.live{width:8px;height:8px;border-radius:50%;background:var(--mint);animation:pl 2s infinite}
 @keyframes pl{50%{opacity:.25}}
-#open{background:0;border:0;font:inherit;color:var(--mu);cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:0}
-#open:hover{color:var(--ink)}
-main{padding:56px 0 120px;min-width:0}
-.hero h1{font-size:clamp(30px,5vw,44px);line-height:1.4;letter-spacing:.03em}
-.hero p{margin-top:12px;color:var(--mu)}
-.card{background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 24px 44px -30px rgba(15,22,48,.35);padding:22px 26px}
-#compose{margin-top:34px}
-.in{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);color:inherit;font:inherit;padding:8px 2px;outline:0;resize:vertical;transition:border-color .2s}
-.in:focus{border-color:var(--ink)}
-textarea.in{font-size:16px;min-height:84px}
-.nm{max-width:240px;font-weight:700;margin-bottom:6px}
-.row{display:flex;gap:12px;align-items:center;margin-top:14px}
-.cnt{margin-left:auto;color:var(--mu);font-size:12px}
-.btn{font:700 14px 'Zen Kaku Gothic New';background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:99px;padding:8px 26px;cursor:pointer;letter-spacing:.06em;transition:background .2s,transform .1s}
-.btn:hover{background:#2a3566}
+.shapes{position:absolute;inset:0;transform-origin:100% 0;pointer-events:none}
+.shapes i{position:absolute}
+.s1{right:-34px;top:-38px;width:160px;height:160px;border-radius:50%;background:var(--yel)}
+.s2{right:62px;bottom:-52px;width:140px;height:140px;border-radius:50%;background:var(--pink)}
+.s3{right:14px;bottom:40px;width:90px;height:34px;border-radius:99px;background:var(--mint);transform:rotate(-24deg)}
+.s4{right:160px;top:20px;width:46px;height:46px;border-radius:50%;border:9px solid #7d92ff}
+.s5{right:226px;bottom:34px;width:22px;height:22px;border-radius:6px;background:var(--vio);animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.card{background:#fff;border-radius:var(--r);box-shadow:0 18px 40px -28px #1b1b3a80;padding:20px}
+#compose{margin-top:16px;position:relative}
+#compose::before{content:"";position:absolute;left:26px;right:26px;top:0;height:4px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--blue),var(--pink),var(--yel),var(--mint))}
+.in{width:100%;background:#f1f2fb;border:2px solid transparent;border-radius:14px;color:inherit;font:inherit;font-size:16px;padding:10px 14px;outline:0;resize:vertical;transition:.2s}
+.in:focus{background:#fff;border-color:var(--blue)}
+.nm{max-width:250px;font-weight:700;margin-bottom:8px;padding:7px 14px}
+.row{display:flex;gap:10px;align-items:center;margin-top:12px}
+.cnt{margin-left:auto;color:var(--mu);font-size:12px;font-weight:700}
+.btn{font:400 15px 'RocknRoll One','Zen Maru Gothic';background:var(--blue);color:#fff;border:0;border-radius:99px;padding:8px 28px;min-height:42px;cursor:pointer;box-shadow:0 10px 20px -10px var(--blue);transition:.15s}
+.btn:hover{transform:translateY(-2px)}
 .btn:active{transform:scale(.97)}
-.btn:disabled{opacity:.45}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-.sec{margin:54px 0 0;font-size:15px;color:var(--mu);letter-spacing:.2em}
-#list{padding:12px 0 40px}
-.cm{display:flex;gap:14px}
-.cm.top{padding:26px 0;border-top:1px solid var(--line)}
-.cm.pin{background:linear-gradient(90deg,rgba(217,154,0,.11),transparent 70%);border-top-color:var(--gold);box-shadow:inset 3px 0 0 var(--gold);padding-left:22px}
-.cm.new{animation:fresh .9s ease-out}
-@keyframes fresh{from{opacity:0;transform:translateY(-10px);background:rgba(217,154,0,.22)}}
-.av{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:800 16px 'Shippori Mincho B1',serif}
-.rp .av{width:28px;height:28px;font-size:12px}
+.btn:disabled{opacity:.5}
+.btn.ghost{background:#eceefb;color:var(--ink);box-shadow:none}
+.sec{display:flex;align-items:center;gap:10px;margin:32px 0 14px;font-size:20px}
+.sec::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--pink);box-shadow:-5px 5px 0 var(--yel)}
+#list{display:flex;flex-direction:column;gap:14px;padding-bottom:30px}
+.cm{display:flex;gap:12px}
+.cm.top{background:#fff;border-radius:var(--r);padding:16px 18px;box-shadow:0 14px 30px -24px #1b1b3a99}
+.cm.pin{background:#fff6d6;box-shadow:0 0 0 2px var(--yel),0 14px 30px -20px #c98f00}
+.cm.new{animation:drop .7s cubic-bezier(.3,1.4,.5,1)}
+@keyframes drop{from{opacity:0;transform:translateY(-18px) scale(.96)}}
+.av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font:400 18px 'RocknRoll One',sans-serif}
+.rp .av{width:30px;height:30px;font-size:13px}
 .bd{flex:1;min-width:0}
-.meta{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
+.meta{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center}
 .meta b{font-weight:700}
-.meta time{font-size:12px;color:var(--mu)}
+.meta time{font-size:12px;color:var(--mu);font-weight:700}
 .bd p{white-space:pre-wrap;overflow-wrap:anywhere}
-.badge{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.16em}
-.act{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:6px}
-.act button{background:0;border:0;font:500 13px 'Zen Kaku Gothic New';color:var(--mu);cursor:pointer;padding:0;transition:color .2s}
-.act button:hover{color:var(--ink)}
-.act .adm{color:#a87400}
-.act .danger{color:#c4243c}
+.tag{font-size:11px;font-weight:700;padding:0 9px;border-radius:99px;line-height:20px;color:#fff}
+.tag.fresh{background:var(--pink)}
+.tag.ok{background:var(--blue)}
+.tag.pn{background:var(--yel);color:var(--ink)}
+.act{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.act button{background:#eef0fb;border:0;border-radius:99px;font:700 12px 'Zen Maru Gothic';color:var(--ink);padding:4px 14px;min-height:30px;cursor:pointer;transition:.15s}
+.act button:hover{background:#dfe3fa}
+.act .adm{background:#fff0c2}
+.act .danger{background:#ffe1e8;color:#c4204a}
 .adm{display:none}.isadmin .adm{display:revert}
-.thread{margin-top:14px;padding-left:18px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:16px}
-.rform{margin-top:14px}
-.nw{display:grid;grid-template-columns:92px 1fr;gap:0 18px;padding:28px 0;border-top:1px solid var(--line)}
-.nw.first{box-shadow:inset 3px 0 0 var(--gold);padding-left:22px;grid-template-columns:114px 1fr}
-.dt b{display:block;font:800 30px/1.1 'Shippori Mincho B1',serif}
-.dt span{font-size:12px;color:var(--mu)}
-.nw h3{font:800 21px/1.5 'Shippori Mincho B1',serif}
-.nw p{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:6px}
-.chip{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.16em}
-.empty{color:var(--mu);padding:30px 0}
-.warn{border-left:3px solid var(--gold);margin-top:22px}
-#abar{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:30;background:var(--ink);color:#fff;border-radius:99px;padding:7px 8px 7px 20px;font-size:13px;font-weight:700;display:flex;gap:14px;align-items:center;box-shadow:0 18px 30px -12px rgba(15,22,48,.5)}
-#abar::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);margin-right:-6px}
-#abar button{font:700 12px 'Zen Kaku Gothic New';background:#ffffff1f;color:#fff;border:0;border-radius:99px;padding:4px 14px;cursor:pointer}
-dialog{margin:auto;border:1px solid var(--line);border-radius:12px;box-shadow:0 30px 60px -20px rgba(15,22,48,.45);padding:28px;width:min(360px,90vw);background:#fff;color:var(--ink)}
-dialog::backdrop{background:#0f1630a6;backdrop-filter:blur(4px)}
-dialog h3{font:800 21px 'Shippori Mincho B1',serif;margin-bottom:10px}
-#toast{position:fixed;top:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:13px;font-weight:700;padding:9px 22px;border-radius:99px;z-index:50}
-button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-@media(max-width:780px){
- .shell{grid-template-columns:1fr;padding:0 20px}
- aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:20px 0 14px;border-right:0;border-bottom:1px solid var(--line)}
- .brand{align-items:baseline}.logo,.sub{writing-mode:horizontal-tb}.logo{font-size:30px}.sub{padding:0;letter-spacing:.2em}
- nav{flex-direction:row;gap:14px;margin-left:auto}
- .side-foot{flex-basis:100%;flex-direction:row;justify-content:space-between}
- main{padding-top:30px}
- .nw,.nw.first{grid-template-columns:1fr}.dt{margin-bottom:6px}
+.thread{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.rp{background:#f2f4ff;border-radius:16px;padding:10px 12px}
+.pin .rp{background:#fffbe9}
+.rform{margin-top:12px}
+.nw{display:flex;gap:14px;margin-bottom:14px;background:#fff;border-radius:var(--r);padding:16px;box-shadow:0 14px 30px -24px #1b1b3a99}
+.nw.first{box-shadow:0 0 0 2px var(--mint),0 14px 30px -20px #0a8a6b}
+.nw>div:last-child{flex:1;min-width:0}
+.dt{flex:none;width:68px;height:72px;border-radius:18px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--blue);font-family:'RocknRoll One',sans-serif}
+.dt b{font-weight:400;font-size:21px;line-height:1.2}
+.dt span{font-size:11px;opacity:.85}
+.nw:nth-child(5n+2) .dt{background:var(--pink)}
+.nw:nth-child(5n+3) .dt{background:var(--mint)}
+.nw:nth-child(5n+4) .dt{background:var(--vio)}
+.nw:nth-child(5n) .dt{background:var(--yel);color:var(--ink)}
+.nw h3{font:400 19px/1.5 'RocknRoll One','Zen Maru Gothic',sans-serif}
+.nw p{white-space:pre-wrap;overflow-wrap:anywhere}
+.chip{display:inline-block;background:var(--mint);color:#fff;border-radius:99px;font-size:11px;font-weight:700;padding:0 10px;line-height:20px}
+.empty{text-align:center;color:var(--mu);font-weight:700;padding:28px 0}
+.warn{background:#fff6d6;margin-top:16px}
+footer{text-align:center;padding:6px 0 110px;color:var(--mu);font-size:12px;font-weight:700}
+footer button{background:0;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;margin-left:10px;padding:8px}
+#abar{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;background:var(--ink);color:#fff;border-radius:99px;padding:7px 8px 7px 20px;font-size:13px;font-weight:700;display:flex;gap:12px;align-items:center;white-space:nowrap;box-shadow:0 18px 30px -12px #1b1b3a99}
+#abar::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mint);margin-right:-4px}
+#abar button{font:700 12px 'Zen Maru Gothic';background:#ffffff26;color:#fff;border:0;border-radius:99px;padding:5px 14px;min-height:30px;cursor:pointer}
+dialog{margin:auto;border:0;border-radius:26px;box-shadow:0 30px 60px -20px #1b1b3acc;padding:26px;width:min(360px,92vw);background:#fff;color:var(--ink)}
+dialog::backdrop{background:#1b1b3aa6;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+dialog h3{font:400 21px 'RocknRoll One',sans-serif;margin-bottom:10px}
+#toast{position:fixed;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);max-width:92vw;background:var(--ink);color:#fff;font-size:13px;font-weight:700;padding:9px 22px;border-radius:99px;z-index:50}
+button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media(max-width:560px){
+ .wrap{padding:0 14px}
+ .logo{font-size:14px}.mark{width:30px;height:30px}
+ nav button{padding:6px 12px;font-size:13px}
+ .hero{padding:28px 22px 34px;border-radius:26px}
+ .shapes{transform:scale(.6)}
+ .card{padding:16px}
+ .cm.top{padding:14px}
+ .av{width:38px;height:38px;font-size:16px}
+ .nw{padding:14px;gap:12px}.dt{width:60px;height:66px}.dt b{font-size:18px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
-<div class="shell">
-<aside>
-  <div class="brand"><div class="logo">たちこく</div><div class="sub">コミュニティ</div></div>
+<header><div class="wrap bar">
+  <div class="logo disp"><span class="mark"><i></i><i></i><i></i></span>たちこくコミュニティ</div>
   <nav>
     <button data-t="feed" class="on">ひろば</button>
     <button data-t="news">お知らせ<i id="dot" hidden></i></button>
   </nav>
-  <div class="side-foot"><span><i class="live"></i>リアルタイム接続</span><button id="open">運営ログイン</button></div>
-</aside>
+</div></header>
 
-<main>
+<main class="wrap">
   <section id="feed">
-    <div class="hero">
-      <h1 class="disp">思ったことを、<br>そのまま置いていく場所。</h1>
-      <p>だれでも、なんでも書き込めます。投稿はすぐ全員の画面に届きます。</p>
+    <div class="hero"><div class="shapes"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i><i class="s5"></i></div>
+      <span class="livechip"><i class="live"></i>リアルタイム接続中</span>
+      <h1 class="disp">今日あったこと、<br>なんでも書こう。</h1>
+      <p>だれでも自由に書き込めて、返信もすぐ届く広場です。</p>
     </div>
     <div id="setup" class="card warn" hidden>Supabaseの設定が未入力です。<b>index.html</b> 冒頭の <b>CFG</b> に URL と KEY を入力してください。</div>
     <div id="compose" class="card"></div>
@@ -120,16 +148,20 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
   </section>
 
   <section id="news" hidden>
-    <div class="hero"><h1 class="disp">運営からのお知らせ</h1></div>
-    <div class="card adm" id="nform" style="margin:30px 0 40px">
-      <input class="in nm" id="nt" maxlength="100" placeholder="タイトル" style="max-width:100%">
-      <textarea class="in" id="nb" rows="3" maxlength="2000" placeholder="お知らせの内容"></textarea>
+    <div class="hero news"><div class="shapes"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i><i class="s5"></i></div>
+      <h1 class="disp">運営からの<br>お知らせ</h1>
+      <p>大事な連絡やイベントの情報をここでお知らせします。</p>
+    </div>
+    <div class="card adm" id="nform" style="margin-top:16px">
+      <input class="in nm" id="nt" name="nt" maxlength="100" placeholder="タイトル" style="max-width:100%">
+      <textarea class="in" id="nb" name="nb" rows="3" maxlength="2000" placeholder="お知らせの内容"></textarea>
       <div class="row"><button class="btn" id="nsend">配信する</button></div>
     </div>
-    <div id="nlist" style="margin-top:34px"></div>
+    <div id="nlist" style="margin-top:20px"></div>
   </section>
 </main>
-</div>
+
+<footer>© たちこくコミュニティ<button id="open">運営ログイン</button></footer>
 
 <div id="abar" hidden>管理モード<button id="out">ログアウト</button></div>
 
@@ -146,8 +178,8 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 <script>
 // ▼ Supabaseの設定（Project Settings > API の値を貼る）
 const CFG = {
-  SUPABASE_URL: 'https://soymwrwzckuepwkghnql.supabase.co',   // 例: https://xxxxxxxx.supabase.co
-  SUPABASE_KEY: 'sb_publishable_bYD7XT71vcY1gPrhOTI1KQ_gS1YsTh1'    // anon public キー（公開されても問題ないキー）
+  SUPABASE_URL: '',   // 例: https://xxxxxxxx.supabase.co
+  SUPABASE_KEY: ''    // anon public キー（公開されても問題ないキー）
 };
 
 const $ = s => document.querySelector(s);
@@ -165,8 +197,9 @@ const sb = CFG.SUPABASE_URL ? supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABA
 
 let comments = [], news = [], admin = false, pw = '', drafts = {}, openR = null, tabNow = 'feed';
 const seenIds = new Set();
-const COLORS = ['#dfe4f5', '#ebe3cc', '#d6ebe3', '#f0dcdc', '#e2dcf0'];
+const COLORS = ['#3b5bff', '#ff5c8a', '#f5a300', '#13b98a', '#8b5cf6', '#ff7a3d'];
 const avColor = n => COLORS[[...n].reduce((a, c) => a + c.charCodeAt(0), 0) % COLORS.length];
+const isNew = c => Date.now() - new Date(c.$createdAt) < 432e5; // 12時間
 const ago = d => {
   const s = (Date.now() - new Date(d)) / 1e3;
   if (s < 45) return 'たった今';
@@ -220,7 +253,10 @@ function composer(pid) {
     const body = t.value.trim(); if (!body) return;
     b.disabled = true;
     try {
-      const { data, error } = await sb.from('comments').insert({ name: n.value.trim() || '名無しさん', body, parent_id: pid || null }).select().single();
+      const name = n.value.trim() || '名無しさん';
+      const { data, error } = admin
+        ? await sb.rpc('admin_post', { pw, n: name, b: body, pid: pid || null })
+        : await sb.from('comments').insert({ name, body, parent_id: pid || null }).select().single();
       if (error) throw error;
       const doc = mC(data);
       drafts[key] = ''; t.value = ''; cnt.textContent = '0/500';
@@ -240,7 +276,7 @@ function card(c, isReply) {
   const el = h('article', { class: 'cm ' + (isReply ? 'rp' : 'top' + (c.pinned ? ' pin' : '')) + (seenIds.has(c.$id) ? '' : ' new') },
     h('div', { class: 'av', style: 'background:' + avColor(c.name) }, [...c.name][0] || '?'),
     h('div', { class: 'bd' },
-      h('div', { class: 'meta' }, h('b', {}, c.name), c.pinned && h('span', { class: 'badge' }, '固定中'), h('time', {}, ago(c.$createdAt))),
+      h('div', { class: 'meta' }, h('b', {}, c.name), c.admin && h('span', { class: 'tag ok' }, '✓ 認証済み'), isNew(c) && h('span', { class: 'tag fresh' }, '新規'), c.pinned && h('span', { class: 'tag pn' }, '固定中'), h('time', {}, ago(c.$createdAt))),
       h('p', {}, c.body),
       h('div', { class: 'act' },
         !isReply && h('button', { onclick: () => { openR = openR === c.$id ? null : c.$id; renderFeed(); const x = document.getElementById('t' + c.$id); x && x.focus(); } }, '↩ 返信' + (kids.length ? '（' + kids.length + '）' : '')),
@@ -284,7 +320,7 @@ document.querySelectorAll('nav button').forEach(b => b.onclick = () => tab(b.dat
 
 // ---- データ取得 & リアルタイム ----
 const upsert = (arr, d) => { const i = arr.findIndex(x => x.$id === d.$id); i < 0 ? arr.unshift(d) : (arr[i] = d); };
-const mC = r => ({ $id: r.id, $createdAt: r.created_at, parentId: r.parent_id || '', name: r.name, body: r.body, pinned: r.pinned });
+const mC = r => ({ $id: r.id, $createdAt: r.created_at, parentId: r.parent_id || '', name: r.name, body: r.body, pinned: r.pinned, admin: !!r.is_admin });
 const mN = r => ({ $id: r.id, $createdAt: r.created_at, title: r.title, body: r.body });
 async function load() {
   const [c, n] = await Promise.all([
