@@ -146,8 +146,8 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 <script>
 // ▼ Supabaseの設定（Project Settings > API の値を貼る）
 const CFG = {
-  SUPABASE_URL: 'https://lmsltsroicnapujzesio.supabase.co',   // 例: https://xxxxxxxx.supabase.co
-  SUPABASE_KEY: 'sb_publishable_FZ6dmJtR4Ulc7Ozk4qz-_w_ZpSp_b6N'    // anon public キー（公開されても問題ないキー）
+  SUPABASE_URL: '',   // 例: https://xxxxxxxx.supabase.co
+  SUPABASE_KEY: ''    // anon public キー（公開されても問題ないキー）
 };
 
 const $ = s => document.querySelector(s);
@@ -227,7 +227,7 @@ function composer(pid) {
       upsert(comments, doc);
       if (pid) openR = null;
       renderFeed();
-    } catch { toast('投稿に失敗しました。もう一度お試しください'); }
+    } catch (e) { console.error(e); toast('投稿に失敗: ' + (e.message || e)); }
     b.disabled = false;
   };
   return h('div', { class: pid ? 'rform' : '' }, n, t, h('div', { class: 'row' }, b, cnt));
@@ -327,7 +327,7 @@ $('#nsend').onclick = async () => {
 $('#compose').append(composer());
 if (!sb) { $('#setup').hidden = false; renderFeed(); renderNews(); }
 else {
-  load().then(realtime).catch(() => toast('データを読み込めませんでした'));
+  load().then(realtime).catch(e => { console.error(e); toast('読み込み失敗: ' + (e.message || e)); });
   const saved = sessionStorage.getItem('pw');
   if (saved) { pw = saved; adm('verify').then(() => setAdmin(true)).catch(() => { pw = ''; }); }
   setInterval(renderFeed, 60000);
